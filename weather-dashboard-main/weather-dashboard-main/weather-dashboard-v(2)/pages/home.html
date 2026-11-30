@@ -1,0 +1,580 @@
+<section class="page home-page">
+
+    <!-- =====================================================
+         HERO / SEARCH
+         ===================================================== -->
+
+    <section class="home-hero">
+
+        <div class="hero-badge">
+            🌍 WORLDWIDE WEATHER INTELLIGENCE
+        </div>
+
+        <h2>
+            Weather Anywhere.<br>
+            <span>Anytime.</span>
+        </h2>
+
+        <p>
+            Search cities, areas, regions and locations
+            anywhere around the world.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         SEARCH
+         ===================================================== -->
+
+    <section class="search-section">
+
+        <form
+            id="searchForm"
+            class="search-form">
+
+            <div class="search-input-wrapper">
+
+                <input
+                    id="searchInput"
+                    class="search-input"
+                    type="text"
+                    placeholder="Search city, area, region or postal code..."
+                    autocomplete="off"
+                    aria-label="Search location">
+
+            </div>
+
+            <button
+                type="submit"
+                class="search-button">
+
+                🔍 Search
+
+            </button>
+
+        </form>
+
+
+        <!-- Search results -->
+
+        <div
+            id="searchResults"
+            class="search-results">
+        </div>
+
+
+        <!-- Location button -->
+
+        <div class="location-actions">
+
+            <button
+                id="locationBtn"
+                type="button"
+                class="secondary-btn">
+
+                📍 Use My Location
+
+            </button>
+
+        </div>
+
+
+        <!-- Status -->
+
+        <div
+            id="status"
+            class="status">
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         LOADING
+         ===================================================== -->
+
+    <section
+        id="loading"
+        class="loading hidden">
+
+        <div class="spinner"></div>
+
+        <p class="loading-text">
+            Fetching worldwide weather data...
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         WEATHER DASHBOARD
+         ===================================================== -->
+
+    <section
+        id="weatherDashboard"
+        class="weather-dashboard hidden">
+
+
+        <!-- =================================================
+             LOCATION INFORMATION
+             ================================================= -->
+
+        <section class="location-card">
+
+            <div class="location-top">
+
+                <div>
+
+                    <div
+                        id="locationName"
+                        class="location-name">
+
+                        --
+
+                    </div>
+
+                    <div
+                        id="locationDetails"
+                        class="location-details">
+
+                        --
+
+                    </div>
+
+                </div>
+
+
+                <div class="location-time">
+
+                    <div class="time-label">
+                        LOCAL TIME
+                    </div>
+
+                    <div
+                        id="localTime"
+                        class="local-time">
+
+                        --
+
+                    </div>
+
+                    <div
+                        id="timezone"
+                        class="location-details">
+
+                        --
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CURRENT WEATHER
+             ================================================= -->
+
+        <section class="current-weather">
+
+
+            <!-- Main weather -->
+
+            <article class="weather-hero">
+
+                <div
+                    id="weatherIcon"
+                    class="weather-icon">
+
+                    🌤️
+
+                </div>
+
+
+                <div
+                    id="temperature"
+                    class="temperature">
+
+                    --°
+
+                </div>
+
+
+                <div
+                    id="weatherDescription"
+                    class="weather-description">
+
+                    --
+
+                </div>
+
+
+                <div
+                    id="feelsLike"
+                    class="feels-like">
+
+                    Feels like --°
+
+                </div>
+
+            </article>
+
+
+
+            <!-- Sunrise / Sunset -->
+
+            <article class="sun-card">
+
+                <div class="sun-item">
+
+                    <div class="sun-icon">
+                        🌅
+                    </div>
+
+                    <div class="sun-label">
+                        Sunrise
+                    </div>
+
+                    <div
+                        id="sunrise"
+                        class="sun-value">
+
+                        --
+
+                    </div>
+
+                </div>
+
+
+                <div class="sun-item">
+
+                    <div class="sun-icon">
+                        🌇
+                    </div>
+
+                    <div class="sun-label">
+                        Sunset
+                    </div>
+
+                    <div
+                        id="sunset"
+                        class="sun-value">
+
+                        --
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =================================================
+             WEATHER METRICS
+             ================================================= -->
+
+        <section class="metrics-grid">
+
+
+            <!-- Humidity -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon">
+                    💧
+                </div>
+
+                <div class="metric-label">
+                    Humidity
+                </div>
+
+                <div
+                    id="humidity"
+                    class="metric-value">
+
+                    --%
+
+                </div>
+
+            </article>
+
+
+            <!-- Wind -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon">
+                    💨
+                </div>
+
+                <div class="metric-label">
+                    Wind Speed
+                </div>
+
+                <div
+                    id="wind"
+                    class="metric-value">
+
+                    --
+
+                </div>
+
+            </article>
+
+
+            <!-- Wind Direction -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon">
+                    🧭
+                </div>
+
+                <div class="metric-label">
+                    Wind Direction
+                </div>
+
+                <div
+                    id="windDirection"
+                    class="metric-value">
+
+                    --
+
+                </div>
+
+            </article>
+
+
+            <!-- Cloud -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon">
+                    ☁️
+                </div>
+
+                <div class="metric-label">
+                    Cloud Cover
+                </div>
+
+                <div
+                    id="cloud"
+                    class="metric-value">
+
+                    --%
+
+                </div>
+
+            </article>
+
+
+            <!-- Rain -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon">
+                    🌧️
+                </div>
+
+                <div class="metric-label">
+                    Precipitation
+                </div>
+
+                <div
+                    id="rain"
+                    class="metric-value">
+
+                    -- mm
+
+                </div>
+
+            </article>
+
+
+            <!-- Visibility -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon">
+                    👁️
+                </div>
+
+                <div class="metric-label">
+                    Visibility
+                </div>
+
+                <div
+                    id="visibility"
+                    class="metric-value">
+
+                    --
+
+                </div>
+
+            </article>
+
+
+            <!-- UV -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon">
+                    ☀️
+                </div>
+
+                <div class="metric-label">
+                    UV Index
+                </div>
+
+                <div
+                    id="uv"
+                    class="metric-value">
+
+                    --
+
+                </div>
+
+            </article>
+
+
+            <!-- Pressure -->
+
+            <article class="metric-card">
+
+                <div class="metric-icon">
+                    🌡️
+                </div>
+
+                <div class="metric-label">
+                    Pressure
+                </div>
+
+                <div
+                    id="pressure"
+                    class="metric-value">
+
+                    -- hPa
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =================================================
+             HOURLY FORECAST
+             ================================================= -->
+
+        <section class="forecast-section">
+
+            <div class="section-title">
+
+                <h3>
+                    Hourly Forecast
+                </h3>
+
+                <span>
+                    Next 24 Hours
+                </span>
+
+            </div>
+
+
+            <div
+                id="hourlyForecast"
+                class="hourly-forecast">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             7 DAY FORECAST
+             ================================================= -->
+
+        <section class="forecast-section">
+
+            <div class="section-title">
+
+                <h3>
+                    7-Day Forecast
+                </h3>
+
+                <span>
+                    Weekly Outlook
+                </span>
+
+            </div>
+
+
+            <div
+                id="dailyForecast"
+                class="daily-forecast">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FAVORITES
+             ================================================= -->
+
+        <section class="forecast-section">
+
+            <div class="section-title">
+
+                <h3>
+                    ⭐ Favorite Locations
+                </h3>
+
+                <span>
+                    Quick Access
+                </span>
+
+            </div>
+
+
+            <div
+                id="favorites"
+                class="favorites-container">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LAST UPDATED
+             ================================================= -->
+
+        <div class="last-updated">
+
+            <span>
+                Last updated:
+            </span>
+
+            <strong
+                id="lastUpdated">
+
+                --
+
+            </strong>
+
+        </div>
+
+    </section>
+
+</section>

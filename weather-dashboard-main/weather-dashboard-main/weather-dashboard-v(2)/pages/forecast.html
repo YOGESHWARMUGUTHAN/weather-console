@@ -1,0 +1,341 @@
+<section class="page forecast-page">
+
+    <div class="page-heading">
+        <span>WEATHER ANALYTICS</span>
+        <h2>Forecast & Analytics</h2>
+        <p>
+            Analyze temperature, humidity, precipitation and wind
+            conditions for your selected location.
+        </p>
+    </div>
+
+
+    <!-- LOCATION -->
+    <div class="forecast-location glass-card">
+
+        <div class="forecast-location-icon">
+            📍
+        </div>
+
+        <div>
+            <small>FORECAST LOCATION</small>
+
+            <h3 id="forecastLocationName">
+                No Location Selected
+            </h3>
+
+            <p id="forecastLocationDetails">
+                Search for a location from the Home page.
+            </p>
+        </div>
+
+        <a href="#/home" class="forecast-search-btn">
+            🔎 Search Location
+        </a>
+
+    </div>
+
+
+    <!-- EMPTY -->
+    <div id="forecastEmpty" class="empty-page glass-card">
+
+        <div class="empty-icon">
+            📊
+        </div>
+
+        <h3>
+            No Weather Data
+        </h3>
+
+        <p>
+            Search for a city or area from the Home page
+            to generate weather analytics.
+        </p>
+
+        <a href="#/home" class="primary-link">
+            Search Worldwide
+        </a>
+
+    </div>
+
+
+    <!-- DATA -->
+    <div id="forecastData" class="hidden">
+
+
+        <!-- STATISTICS -->
+        <section class="analytics-section">
+
+            <div class="section-title">
+
+                <div>
+                    <span>WEATHER OVERVIEW</span>
+                    <h3>Live Statistics</h3>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-stats">
+
+                <div class="analytics-stat glass-card">
+
+                    <div class="analytics-icon">
+                        🌡️
+                    </div>
+
+                    <div>
+                        <small>MAX TEMPERATURE</small>
+
+                        <strong id="analyticsMaxTemp">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-stat glass-card">
+
+                    <div class="analytics-icon">
+                        ❄️
+                    </div>
+
+                    <div>
+                        <small>MIN TEMPERATURE</small>
+
+                        <strong id="analyticsMinTemp">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-stat glass-card">
+
+                    <div class="analytics-icon">
+                        💧
+                    </div>
+
+                    <div>
+                        <small>AVERAGE HUMIDITY</small>
+
+                        <strong id="analyticsHumidity">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-stat glass-card">
+
+                    <div class="analytics-icon">
+                        🌧️
+                    </div>
+
+                    <div>
+                        <small>RAIN PROBABILITY</small>
+
+                        <strong id="analyticsRain">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEMPERATURE ANALYTICS -->
+        <section class="analytics-section">
+
+            <div class="section-title">
+
+                <div>
+                    <span>NEXT 24 HOURS</span>
+
+                    <h3>
+                        Temperature Trend
+                    </h3>
+                </div>
+
+                <div class="forecast-badge">
+                    🌡️ Temperature
+                </div>
+
+            </div>
+
+
+            <div class="temperature-chart glass-card">
+
+                <div class="chart-y-axis">
+
+                    <span id="chartMaxTemp">
+                        --
+                    </span>
+
+                    <span>
+                        —
+                    </span>
+
+                    <span id="chartMidTemp">
+                        --
+                    </span>
+
+                    <span>
+                        —
+                    </span>
+
+                    <span id="chartMinTemp">
+                        --
+                    </span>
+
+                </div>
+
+
+                <div class="chart-area">
+
+                    <div
+                        id="temperatureBars"
+                        class="temperature-bars">
+                    </div>
+
+                    <div
+                        id="temperatureLabels"
+                        class="temperature-labels">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HUMIDITY -->
+        <section class="analytics-section">
+
+            <div class="section-title">
+
+                <div>
+                    <span>ATMOSPHERIC CONDITIONS</span>
+
+                    <h3>
+                        Humidity & Rain Probability
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-double-grid">
+
+
+                <div class="humidity-panel glass-card">
+
+                    <div class="analytics-panel-header">
+
+                        <div>
+                            <small>HUMIDITY</small>
+
+                            <h4>
+                                24 Hour Humidity
+                            </h4>
+                        </div>
+
+                        <span>
+                            💧
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="humidityBars"
+                        class="humidity-bars">
+                    </div>
+
+                </div>
+
+
+                <div class="humidity-panel glass-card">
+
+                    <div class="analytics-panel-header">
+
+                        <div>
+                            <small>PRECIPITATION</small>
+
+                            <h4>
+                                Rain Probability
+                            </h4>
+                        </div>
+
+                        <span>
+                            🌧️
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="rainBars"
+                        class="rain-bars">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOURLY -->
+        <section class="forecast-section">
+
+            <div class="section-title">
+
+                <div>
+                    <span>HOURLY FORECAST</span>
+
+                    <h3>
+                        Next 24 Hours
+                    </h3>
+                </div>
+
+            </div>
+
+            <div
+                id="forecastHourly"
+                class="forecast-hourly-grid">
+            </div>
+
+        </section>
+
+
+        <!-- DAILY -->
+        <section class="forecast-section">
+
+            <div class="section-title">
+
+                <div>
+                    <span>7 DAY OUTLOOK</span>
+
+                    <h3>
+                        Daily Forecast
+                    </h3>
+                </div>
+
+            </div>
+
+            <div
+                id="forecastDaily"
+                class="forecast-daily-grid">
+            </div>
+
+        </section>
+
+    </div>
+
+</section>

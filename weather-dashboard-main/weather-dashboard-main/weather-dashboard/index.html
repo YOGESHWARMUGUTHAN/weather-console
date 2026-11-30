@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Advanced worldwide real-time weather dashboard">
+
+    <title>WeatherSphere | Worldwide Weather</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="grid"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="topbar">
+
+        <div class="logo">
+            <span class="logo-icon">🌍</span>
+            <div>
+                <h1>WeatherSphere</h1>
+                <p>Worldwide Weather Intelligence</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+
+            <button id="unitToggle" class="icon-btn">
+                °C
+            </button>
+
+            <button id="themeToggle" class="icon-btn">
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <div class="search-title">
+
+                <span class="search-icon">🔎</span>
+
+                <div>
+                    <h2>Search Anywhere</h2>
+
+                    <p>
+                        Search cities, areas, countries or postal codes
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="searchForm" class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Example: Anna Nagar, Chennai"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Search
+                </button>
+
+                <button
+                    type="button"
+                    id="locationBtn"
+                    class="location-btn"
+                    title="Use my location">
+
+                    📍
+
+                </button>
+
+            </form>
+
+
+            <!-- Search suggestions -->
+            <div id="searchResults" class="search-results"></div>
+
+        </section>
+
+
+        <!-- Status -->
+        <div id="status" class="status"></div>
+
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+
+            <div class="spinner"></div>
+
+            <p>
+                Searching worldwide weather data...
+            </p>
+
+        </div>
+
+
+        <!-- Weather Dashboard -->
+        <section id="weatherDashboard" class="dashboard hidden">
+
+
+            <!-- Location -->
+            <div class="location-card">
+
+                <div>
+
+                    <span class="location-label">
+                        CURRENT LOCATION
+                    </span>
+
+                    <h2 id="locationName">
+                        --
+                    </h2>
+
+                    <p id="locationDetails">
+                        --
+                    </p>
+
+                </div>
+
+
+                <div class="local-time">
+
+                    <span>LOCAL TIME</span>
+
+                    <strong id="localTime">
+                        --
+                    </strong>
+
+                    <small id="timezone">
+                        --
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Current Weather -->
+            <section class="current-weather">
+
+                <div class="weather-main">
+
+                    <div
+                        id="weatherIcon"
+                        class="weather-icon">
+
+                        ☀️
+
+                    </div>
+
+                    <div>
+
+                        <div
+                            id="temperature"
+                            class="temperature">
+
+                            --°
+
+                        </div>
+
+                        <h3 id="weatherDescription">
+                            --
+
+                        </h3>
+
+                        <p id="feelsLike">
+                            Feels like --°
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="weather-meta">
+
+                    <div>
+                        <span>🌅 Sunrise</span>
+                        <strong id="sunrise">--</strong>
+                    </div>
+
+                    <div>
+                        <span>🌇 Sunset</span>
+                        <strong id="sunset">--</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Weather Metrics -->
+            <section class="metrics">
+
+                <article class="metric-card">
+
+                    <span>💧</span>
+
+                    <div>
+                        <p>Humidity</p>
+                        <strong id="humidity">
+                            --
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>💨</span>
+
+                    <div>
+                        <p>Wind Speed</p>
+                        <strong id="wind">
+                            --
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>🧭</span>
+
+                    <div>
+                        <p>Wind Direction</p>
+                        <strong id="windDirection">
+                            --
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>☁️</span>
+
+                    <div>
+                        <p>Cloud Cover</p>
+                        <strong id="cloud">
+                            --
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>🌧️</span>
+
+                    <div>
+                        <p>Precipitation</p>
+                        <strong id="rain">
+                            --
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>👁️</span>
+
+                    <div>
+                        <p>Visibility</p>
+                        <strong id="visibility">
+                            --
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>🔆</span>
+
+                    <div>
+                        <p>UV Index</p>
+                        <strong id="uv">
+                            --
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>🌡️</span>
+
+                    <div>
+                        <p>Pressure</p>
+                        <strong id="pressure">
+                            --
+                        </strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Hourly Forecast -->
+            <section class="forecast-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span>HOURLY</span>
+                        <h2>24 Hour Forecast</h2>
+                    </div>
+
+                </div>
+
+                <div
+                    id="hourlyForecast"
+                    class="hourly-container">
+
+                </div>
+
+            </section>
+
+
+            <!-- 7 Day Forecast -->
+            <section class="forecast-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span>FORECAST</span>
+                        <h2>7 Day Forecast</h2>
+                    </div>
+
+                </div>
+
+                <div
+                    id="dailyForecast"
+                    class="daily-container">
+
+                </div>
+
+            </section>
+
+
+            <!-- Favorites -->
+            <section class="favorites-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span>PERSONAL</span>
+                        <h2>Favorite Locations</h2>
+                    </div>
+
+                </div>
+
+                <div
+                    id="favorites"
+                    class="favorites-container">
+
+                </div>
+
+            </section>
+
+
+            <!-- Last Updated -->
+            <div class="last-updated">
+
+                Last updated:
+                <span id="lastUpdated">
+                    --
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            WeatherSphere © 2026
+        </p>
+
+        <p>
+            Powered by Open-Meteo
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
